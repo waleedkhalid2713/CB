@@ -114,38 +114,6 @@ function getNextMonth(month: number, year: number): { month: number; year: numbe
   return { month: month + 1, year };
 }
 
-function buildSettlementMonths(
-  startMonth: number,
-  startYear: number,
-  endMonth: number,
-  endYear: number,
-  calculationBasis: CalculationBasis
-): SettlementMonth[] {
-  const months: SettlementMonth[] = [];
-  let month = startMonth;
-  let year = startYear;
-
-  while (year < endYear || (year === endYear && month <= endMonth)) {
-    const daysInMonth = calculationBasis === 'Standard 30 Days'
-      ? 30
-      : getDaysInMonth(month, year);
-
-    months.push({
-      month,
-      year,
-      workedDays: 0,
-      daysInMonth,
-      isLoading: true,
-    });
-
-    const next = getNextMonth(month, year);
-    month = next.month;
-    year = next.year;
-  }
-
-  return months;
-}
-
 export function SettlementForm({
   employee,
   attendance,
@@ -272,73 +240,36 @@ export function SettlementForm({
           });
         }
 
-        let startMonth = currentMonth;
-        let startYear = currentYear;
-
-        if (API_CONFIG.useLocalBackend) {
-          const entries = await fetchPayrollEntries({
-            reportType: 'payroll-entries',
-            employeeId: employee.id,
-          });
-
-          entries.forEach((entry: any) => {
-            const run = entry.payroll_run;
-            if (run && run.status === 'Processed') {
-              if (run.year > latestYear || (run.year === latestYear && run.month > latestMonth)) {
-                latestMonth = run.month;
-                latestYear = run.year;
-              }
-            }
-          });
-        } else {
-          const { data: entries, error } = await supabase
-            .from('payroll_entries')
-            .select(`
-              payroll_run_id,
-              payroll_run:payroll_runs(month, year, status)
-            `)
-            .eq('employee_id', employee.id);
-          
-          if (error) throw error;
-
-          (entries || []).forEach((entry: any) => {
-            const run = entry.payroll_run;
-            if (run && run.status === 'Processed') {
-              if (run.year > latestYear || (run.year === latestYear && run.month > latestMonth)) {
-                latestMonth = run.month;
-                latestYear = run.year;
-              }
-            }
-          });
-        }
-        codex/access-project-link-on-github-4qgkdu
-        let startMonth = currentMonth;
-        let startYear = currentYear;
-        main
         if (latestMonth > 0 && latestYear > 0) {
           setLastPayrollMonth({ month: latestMonth, year: latestYear });
+          
+          // Set initial settlement month as the month after last payroll
           const nextMonthData = getNextMonth(latestMonth, latestYear);
-          startMonth = nextMonthData.month;
-          startYear = nextMonthData.year;
+          const daysInMonth = calculationBasis === 'Standard 30 Days' 
+            ? 30 
+            : getDaysInMonth(nextMonthData.month, nextMonthData.year);
+          
+          setSettlementMonths([{
+            month: nextMonthData.month,
+            year: nextMonthData.year,
+            workedDays: 0,
+            daysInMonth,
+            isLoading: true,
+          }]);
+        } else {
+          // No payroll processed, default to current month
+          const daysInMonth = calculationBasis === 'Standard 30 Days' 
+            ? 30 
+            : getDaysInMonth(currentMonth, currentYear);
+          
+          setSettlementMonths([{
+            month: currentMonth,
+            year: currentYear,
+            workedDays: 0,
+            daysInMonth,
+            isLoading: true,
+          }]);
         }
-
-        const months = buildSettlementMonths(
-          startMonth,
-          startYear,
-          currentMonth,
-          currentYear,
-          calculationBasis
-        );
-
-        setSettlementMonths(months.length > 0 ? months : [{
-          month: currentMonth,
-          year: currentYear,
-          workedDays: 0,
-          daysInMonth: calculationBasis === 'Standard 30 Days'
-            ? 30
-            : getDaysInMonth(currentMonth, currentYear),
-          isLoading: true,
-        }]);
       } catch (err) {
         console.error('Error fetching last payroll month:', err);
         // Default to current month on error
@@ -368,18 +299,15 @@ export function SettlementForm({
 
       const updatedMonths = await Promise.all(
         settlementMonths.map(async (sm) => {
+          const attendanceRecord = await attendanceService.getByEmployee(employee.id, sm.month, sm.year);
+          
           const daysInMonth = calculationBasis === 'Standard 30 Days' 
             ? 30 
             : getDaysInMonth(sm.month, sm.year);
-          let attendanceData = null;
-
-          if (sm.isLoading) {
-            attendanceData = await attendanceService.getByEmployee(employee.id, sm.month, sm.year);
-          }
-
+          
           return {
             ...sm,
-            workedDays: sm.isLoading ? attendanceData?.worked_days || 0 : sm.workedDays,
+            workedDays: attendanceRecord?.worked_days || 0,
             daysInMonth,
             isLoading: false,
           };
@@ -413,10 +341,10 @@ export function SettlementForm({
     if (!lastMonth) return;
 
     const nextMonthData = getNextMonth(lastMonth.month, lastMonth.year);
-    const daysInMonth = calculationBasis === 'Standard 30 Days'
-      ? 30
+    const daysInMonth = calculationBasis === 'Standard 30 Days' 
+      ? 30 
       : getDaysInMonth(nextMonthData.month, nextMonthData.year);
-
+    
     setSettlementMonths(prev => [...prev, {
       month: nextMonthData.month,
       year: nextMonthData.year,
@@ -434,7 +362,7 @@ export function SettlementForm({
 
   // Update worked days for a specific month
   const handleUpdateWorkedDays = (index: number, days: number) => {
-    setSettlementMonths(prev => prev.map((sm, i) =>
+    setSettlementMonths(prev => prev.map((sm, i) => 
       i === index ? { ...sm, workedDays: days } : sm
     ));
   };

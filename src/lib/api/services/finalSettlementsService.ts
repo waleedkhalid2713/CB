@@ -1,20 +1,13 @@
 import { API_CONFIG } from '../config';
 import { api } from '../httpClient';
 import { supabase } from '@/integrations/supabase/client';
-import type { FinalSettlement, Employee, EmploymentStatus } from '@/types/database';
+import type { FinalSettlement, Employee } from '@/types/database';
 
 export type SettlementWithEmployee = FinalSettlement & {
   employee: Employee & {
     branch: { name: string } | null;
   };
 };
-
-const INACTIVE_STATUSES: EmploymentStatus[] = [
-  'Resigned',
-  'Terminated',
-  'Contract Expired',
-  'Other',
-];
 
 export const finalSettlementsService = {
   async getAllWithEmployees(): Promise<SettlementWithEmployee[]> {
@@ -211,12 +204,11 @@ export const finalSettlementsService = {
     }
     
     // Only get employees with specific inactive statuses (Supabase enum values)
-codex/access-project-link-on-github-4qgkdu
-    const inactiveStatuses: EmploymentStatus[] = ['Resigned', 'Terminated', 'Contract Expired', 'Other'];
+    const inactiveStatuses = ['Resigned', 'Terminated', 'Contract Expired', 'Other'] as const;
     const { data, error } = await supabase
       .from('employees')
       .select('id, name, employee_id, employment_status, inactive_reason')
-      .in('employment_status', INACTIVE_STATUSES);
+      .in('employment_status', inactiveStatuses as any);
     
     if (error) throw error;
     return data || [];

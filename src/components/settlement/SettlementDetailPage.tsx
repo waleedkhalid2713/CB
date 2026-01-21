@@ -202,8 +202,8 @@ export function SettlementDetailPage({
                           <Input 
                             type="number" 
                             value={sm.workedDays}
-                            className="h-9"
                             onChange={(e) => handleUpdateWorkedDays(index, Number(e.target.value))}
+                            className="h-9"
                           />
                         </div>
                         <div className="space-y-1">

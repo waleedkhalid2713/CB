@@ -284,6 +284,11 @@ export default function Employees() {
         }
       }
 
+      // Always update the entire employee record with all fields including employment_status
+      await updateEmployee.mutateAsync({ id: editingEmployee.id, ...employeeData });
+      
+      // Then update the employment status via the dedicated endpoint if status changed
+      // This ensures the status change is properly registered with final settlement logic
       if (statusChanged) {
         await updateEmploymentStatus.mutateAsync({
           id: editingEmployee.id,
@@ -291,8 +296,6 @@ export default function Employees() {
           reason: employeeData.inactive_reason,
         });
       }
-
-      await updateEmployee.mutateAsync({ id: editingEmployee.id, ...employeeData });
       
       // Invalidate settlement statuses
       queryClient.invalidateQueries({ queryKey: ['settlement_statuses'] });
