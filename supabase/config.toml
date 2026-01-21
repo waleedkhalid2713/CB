@@ -1,0 +1,4 @@
+project_id = "yyvirpreoxovfecvaayb"
+
+[functions.notify-admin-login-attempt]
+verify_jwt = false

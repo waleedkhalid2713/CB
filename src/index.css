@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 40% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 8%;
+
+    /* C&B Processor Theme - #024873 */
+    --primary: 201 95% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 188 95% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - #03A678 */
+    --accent: 160 95% 33%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 201 95% 23%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --success: 160 95% 33%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* C&B Processor Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(201 95% 23%) 0%, hsl(188 95% 18%) 50%, hsl(160 95% 20%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(160 95% 33%) 0%, hsl(160 95% 25%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(201 95% 23%) 0%, hsl(188 95% 18%) 50%, hsl(160 95% 20%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 40% 8% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 40% 8% / 0.1), 0 2px 4px -2px hsl(220 40% 8% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 40% 8% / 0.1), 0 4px 6px -4px hsl(220 40% 8% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(220 40% 8% / 0.1), 0 8px 10px -6px hsl(220 40% 8% / 0.1);
+
+    /* Sidebar - #024873 to #025940 gradient */
+    --sidebar-background: 201 95% 23%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 160 95% 33%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 188 95% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 201 95% 28%;
+    --sidebar-ring: 160 95% 33%;
+  }
+
+  .dark {
+    /* Professional Dark Theme - Deep Navy/Dark with gradient accents */
+    --background: 220 30% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 30% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 30% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary - #024873 adjusted for dark mode */
+    --primary: 201 80% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - #024959 */
+    --secondary: 188 80% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - #03A678 */
+    --accent: 160 95% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 18%;
+    --input: 220 25% 18%;
+    --ring: 160 95% 38%;
+
+    /* Custom tokens for dark */
+    --success: 160 95% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 220 30% 6%;
+    --info: 199 89% 55%;
+    --info-foreground: 220 30% 6%;
+
+    /* Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(201 80% 25%) 0%, hsl(188 80% 20%) 50%, hsl(160 80% 18%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(160 95% 38%) 0%, hsl(160 95% 30%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 30% 12%) 0%, hsl(220 30% 8%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(220 30% 8%) 0%, hsl(201 80% 12%) 50%, hsl(160 60% 10%) 100%);
+
+    /* Sidebar Dark */
+    --sidebar-background: 220 30% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 160 95% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 188 60% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 25% 15%;
+    --sidebar-ring: 160 95% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-sidebar {
+    background: var(--gradient-sidebar);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Professional table styling */
+  .professional-table {
+    @apply w-full border-collapse;
+  }
+
+  .professional-table th {
+    @apply bg-muted/50 font-semibold text-muted-foreground uppercase text-xs tracking-wider py-3 px-4 text-left;
+  }
+
+  .professional-table td {
+    @apply py-4 px-4 border-b border-border;
+  }
+
+  .professional-table tr:hover {
+    @apply bg-muted/30;
+  }
+
+  /* Fintech card styling */
+  .fintech-card {
+    @apply rounded-xl border border-border/50 shadow-card transition-all duration-200;
+    background: var(--gradient-card);
+  }
+
+  .fintech-card:hover {
+    @apply shadow-card-hover border-border;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  /* Text gradient utility */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide non-essential elements */
+  .print\\:hidden,
+  nav,
+  aside,
+  .sidebar,
+  button:not(.print-include),
+  [data-radix-popper-content-wrapper],
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Reset layout for print */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  main {
+    margin-left: 0 !important;
+    padding: 20px !important;
+  }
+  
+  .ml-64 {
+    margin-left: 0 !important;
+  }
+  
+  /* Show printable content properly */
+  .print\\:block {
+    display: block !important;
+  }
+  
+  /* Table print optimization */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+  
+  th, td {
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+  
+  th {
+    background: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  /* Card styling for print */
+  .card {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+  
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+  
+  .page-break-after {
+    page-break-after: always;
+  }
+  
+  /* Avoid breaking inside elements */
+  tr, .card {
+    page-break-inside: avoid;
+  }
+}

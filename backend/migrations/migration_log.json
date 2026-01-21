@@ -1,0 +1,60 @@
+{
+  "migrations": [
+    {
+      "version": "001",
+      "file": "001_create_tables.sql",
+      "description": "Initial table creation - legacy schema",
+      "applied_at": null,
+      "status": "pending"
+    },
+    {
+      "version": "002",
+      "file": "002_full_supabase_sync.sql",
+      "description": "Full sync of all 24 Supabase tables to SQL Server",
+      "applied_at": null,
+      "status": "pending",
+      "tables": [
+        "branches",
+        "salary_categories",
+        "employees",
+        "attendance",
+        "attendance_config",
+        "payroll_settings",
+        "eobi_settings",
+        "tax_slabs",
+        "payroll_runs",
+        "payroll_entries",
+        "custom_columns",
+        "custom_column_values",
+        "security_installments",
+        "advance_installments",
+        "pf_loan_installments",
+        "installment_skip_log",
+        "final_settlements",
+        "security_refund_log",
+        "remarks_log",
+        "profiles",
+        "user_roles",
+        "user_permissions",
+        "document_approvers",
+        "document_signatures"
+      ]
+    },
+    {
+      "version": "003",
+      "file": "003_add_reason_to_security_installments.sql",
+      "description": "Add missing 'reason' column to security_installments table",
+      "applied_at": null,
+      "status": "pending"
+    },
+    {
+      "version": "004",
+      "file": "004_update_installment_fk_constraints.sql",
+      "description": "Update FK constraints on installment tables to use ON DELETE SET NULL",
+      "applied_at": null,
+      "status": "pending"
+    }
+  ],
+  "last_updated": "2026-01-19",
+  "supabase_sync_version": "1.0.0"
+}
